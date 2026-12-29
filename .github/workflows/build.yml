@@ -10,6 +10,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Unzip source code
+        run: |
+          unzip -q Freefall-Android-English.zip
+          chmod +x Freefall-Android-main/scripts/fetch_speech_assets.sh Freefall-Android-main/build.sh
+
       - name: Install Android build tools
         run: |
           sudo apt-get update
@@ -17,14 +22,16 @@ jobs:
 
       - name: Fetch speech assets
         run: |
-          chmod +x scripts/fetch_speech_assets.sh build.sh
+          cd Freefall-Android-main
           ./scripts/fetch_speech_assets.sh
 
       - name: Build APK
-        run: VER=0.3.0 VC=1 ./build.sh
+        run: |
+          cd Freefall-Android-main
+          VER=0.3.0 VC=1 ./build.sh
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Freefall-English-APK
-          path: build/Freefall.apk
+          path: Freefall-Android-main/build/Freefall.apk
