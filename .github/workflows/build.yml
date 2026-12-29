@@ -1,0 +1,30 @@
+name: Build Freefall APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Android build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aapt android-framework-res android-sdk-platform-23 dalvik-exchange apksigner zipalign default-jdk curl unzip
+
+      - name: Fetch speech assets
+        run: |
+          chmod +x scripts/fetch_speech_assets.sh build.sh
+          ./scripts/fetch_speech_assets.sh
+
+      - name: Build APK
+        run: VER=0.3.0 VC=1 ./build.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Freefall-English-APK
+          path: build/Freefall.apk
