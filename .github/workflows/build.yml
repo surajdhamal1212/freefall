@@ -23,6 +23,7 @@ jobs:
       - name: Fetch speech assets
         run: |
           cd Freefall-Android-main
+          sed -i 's/wenetspeech-3.3M-2024-01-01/gigaspeech-3.3M-2024-01-01/g' scripts/fetch_speech_assets.sh
           ./scripts/fetch_speech_assets.sh
 
       - name: Build APK
